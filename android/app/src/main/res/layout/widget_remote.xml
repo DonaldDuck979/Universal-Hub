@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="10dp"
+    android:paddingEnd="10dp">
+
+    <ImageView android:id="@+id/w_open" android:layout_width="32dp" android:layout_height="32dp"
+        android:layout_marginEnd="4dp" android:src="@mipmap/ic_launcher" android:contentDescription="Open Universal Hub" />
+        <ImageButton android:id="@+id/w_back" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:background="@drawable/widget_btn_bg" android:src="@drawable/ic_back" android:scaleType="center" android:contentDescription="Back" />
+        <ImageButton android:id="@+id/w_rev" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:background="@drawable/widget_btn_bg" android:src="@drawable/ic_rev" android:scaleType="center" android:contentDescription="Rewind" />
+    <FrameLayout android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1.2">
+        <ImageButton android:id="@+id/w_play" android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_gravity="center" android:background="@drawable/widget_play_bg"
+            android:src="@drawable/ic_play_pause" android:scaleType="center" android:contentDescription="Play or pause" />
+    </FrameLayout>
+        <ImageButton android:id="@+id/w_fwd" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:background="@drawable/widget_btn_bg" android:src="@drawable/ic_fwd" android:scaleType="center" android:contentDescription="Fast forward" />
+        <ImageButton android:id="@+id/w_vol_down" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:background="@drawable/widget_btn_bg" android:src="@drawable/ic_vol_down" android:scaleType="center" android:contentDescription="Volume down" />
+        <ImageButton android:id="@+id/w_vol_up" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:background="@drawable/widget_btn_bg" android:src="@drawable/ic_vol_up" android:scaleType="center" android:contentDescription="Volume up" />
+</LinearLayout>

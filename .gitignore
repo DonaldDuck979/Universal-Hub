@@ -1,0 +1,10 @@
+# PC hub runtime files
+config.json
+cache/
+__pycache__/
+
+# Android build output
+.gradle/
+build/
+android/app/src/main/assets/web/
+local.properties

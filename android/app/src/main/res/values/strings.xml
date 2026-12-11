@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Universal Hub</string>
+    <string name="widget_remote">TV remote</string>
+    <string name="widget_dock">TV apps</string>
+    <string name="widget_remote_desc">Play/pause, skip and volume for your TV</string>
+    <string name="widget_dock_desc">Your pinned apps. Tap one to open it on the TV</string>
+    <string name="tile_play_pause">TV Play/Pause</string>
+    <string name="dock_empty">Pin apps in Universal Hub to show them here</string>
+</resources>

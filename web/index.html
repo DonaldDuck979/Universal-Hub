@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0b0d17">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Universal Hub</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topline">
+      <button id="tvChip" class="tv-chip" aria-label="TV settings">
+        <span class="dot" id="statusDot"></span>
+        <span class="tv-text">
+          <span class="tv-name" id="tvName">No TV</span>
+          <span class="tv-now" id="tvNow">Tap to set up</span>
+        </span>
+      </button>
+      <button id="settingsBtn" class="round-btn" aria-label="Settings" data-icon="gear"></button>
+    </div>
+    <div class="segmented" role="tablist">
+      <span class="seg-thumb" id="segThumb"></span>
+      <button role="tab" class="seg active" data-view="apps">Apps</button>
+      <button role="tab" class="seg" data-view="remote">Remote</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- APPS -->
+    <section id="view-apps" class="view active">
+      <div id="grid" class="grid"></div>
+      <p id="gridEmpty" class="empty hidden">Connect to your TV to see its apps.</p>
+    </section>
+
+    <!-- REMOTE -->
+    <section id="view-remote" class="view">
+      <div class="remote">
+        <div class="row three">
+          <button class="rbtn" data-key="Power" aria-label="Power" data-icon="power"></button>
+          <button class="rbtn" data-key="Back" aria-label="Back" data-icon="back"></button>
+          <button class="rbtn" data-key="Home" aria-label="Home" data-icon="home"></button>
+        </div>
+
+        <div class="dpad" id="dpad">
+          <button class="arc up" data-key="Up" data-repeat aria-label="Up" data-icon="chev"></button>
+          <button class="arc right" data-key="Right" data-repeat aria-label="Right" data-icon="chev"></button>
+          <button class="arc down" data-key="Down" data-repeat aria-label="Down" data-icon="chev"></button>
+          <button class="arc left" data-key="Left" data-repeat aria-label="Left" data-icon="chev"></button>
+          <button class="ok" data-key="Select" aria-label="OK">OK</button>
+        </div>
+
+        <div class="row three">
+          <button class="rbtn" data-key="InstantReplay" aria-label="Instant replay" data-icon="replay"></button>
+          <button class="rbtn" data-key="Info" aria-label="Options" data-icon="star"></button>
+          <button class="rbtn" id="kbBtn" aria-label="Keyboard" data-icon="keyboard"></button>
+        </div>
+
+        <div class="row three">
+          <button class="rbtn" data-key="Rev" data-repeat aria-label="Rewind" data-icon="rev"></button>
+          <button class="rbtn primary" data-key="Play" aria-label="Play or pause" data-icon="playpause"></button>
+          <button class="rbtn" data-key="Fwd" data-repeat aria-label="Fast forward" data-icon="fwd"></button>
+        </div>
+
+        <div class="volume">
+          <button class="vbtn" data-key="VolumeDown" data-repeat aria-label="Volume down" data-icon="minus"></button>
+          <button class="vbtn mid" data-key="VolumeMute" aria-label="Mute" data-icon="mute"></button>
+          <button class="vbtn" data-key="VolumeUp" data-repeat aria-label="Volume up" data-icon="plus"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom: quick controls + dock (Apps view) -->
+  <footer class="bottom" id="bottom">
+    <div class="quick">
+      <button class="qbtn" data-key="Back" aria-label="Back" data-icon="back"></button>
+      <button class="qbtn" data-key="Rev" data-repeat aria-label="Rewind" data-icon="rev"></button>
+      <button class="qbtn big" data-key="Play" aria-label="Play or pause" data-icon="playpause"></button>
+      <button class="qbtn" data-key="Fwd" data-repeat aria-label="Fast forward" data-icon="fwd"></button>
+      <button class="qbtn" data-key="VolumeDown" data-repeat aria-label="Volume down" data-icon="minus"></button>
+      <button class="qbtn" data-key="VolumeUp" data-repeat aria-label="Volume up" data-icon="plus"></button>
+    </div>
+    <div class="dock" id="dock"></div>
+  </footer>
+
+  <!-- App action sheet (long-press) -->
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="appSheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-icon" id="sheetIcon"></div>
+      <div class="sheet-title" id="sheetTitle"></div>
+    </div>
+    <div class="sheet-actions" id="sheetActions"></div>
+  </div>
+
+  <!-- Keyboard sheet -->
+  <div class="sheet" id="kbSheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title center">Type on TV</div>
+    <p class="hint">Open a search or text box on the TV, then type here. Letters appear as you type.</p>
+    <input id="kbInput" class="field" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Start typing…" enterkeyhint="search">
+    <div class="sheet-row">
+      <button class="pill" id="kbClear">Clear</button>
+      <button class="pill" id="kbEnter">Enter</button>
+      <button class="pill accent" id="kbDone">Done</button>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div class="panel" id="settings" role="dialog" aria-modal="true">
+    <div class="panel-head">
+      <h2 id="settingsTitle">Settings</h2>
+      <button class="round-btn" id="settingsClose" aria-label="Close" data-icon="close"></button>
+    </div>
+    <div class="panel-body">
+      <section class="card">
+        <h3>Your TV</h3>
+        <div id="currentDevice" class="device-current"></div>
+        <div id="deviceList" class="device-list"></div>
+        <button class="pill wide" id="scanBtn"><span data-icon="search"></span> Scan for TVs</button>
+        <div class="manual">
+          <input id="ipInput" class="field" inputmode="decimal" placeholder="TV IP, e.g. 192.168.1.42">
+          <button class="pill accent" id="ipBtn">Connect</button>
+        </div>
+        <p class="hint">Find the IP on your Roku: Settings › Network › About.</p>
+      </section>
+
+      <section class="card">
+        <h3>Apps</h3>
+        <label class="toggle">
+          <span>Show hidden apps</span>
+          <input type="checkbox" id="showHidden"><span class="switch"></span>
+        </label>
+        <button class="pill wide" id="refreshApps">Refresh app list</button>
+        <button class="pill wide danger" id="resetLayout">Reset layout</button>
+        <p class="hint">Long-press any app to pin it to the dock, move it, or hide it.</p>
+      </section>
+
+      <section class="card web-only">
+        <h3>Put it on your home screen</h3>
+        <p class="hint">In Chrome, tap ⋮ › <b>Add to Home screen</b>. The hub then opens like an app.</p>
+      </section>
+
+      <section class="card native-only">
+        <h3>Phone</h3>
+        <label class="toggle">
+          <span>Volume buttons control the TV</span>
+          <input type="checkbox" id="volumeKeys"><span class="switch"></span>
+        </label>
+        <p class="hint">While this app is open, your phone's volume buttons turn the TV up and down.</p>
+      </section>
+
+      <section class="card native-only">
+        <h3>Updates</h3>
+        <p class="hint" id="versionInfo"></p>
+        <button class="pill wide" id="checkUpdates">Check for updates</button>
+      </section>
+
+      <section class="card native-only">
+        <h3>Home screen</h3>
+        <p class="hint"><b>Widgets:</b> long-press your home screen › Widgets › Universal Hub. There's a remote bar and a dock of your pinned apps.</p>
+        <p class="hint"><b>One-tap icons:</b> long-press any app here › <b>Add to phone home screen</b>. Tapping it opens that app on the TV.</p>
+        <p class="hint"><b>Quick settings:</b> swipe down twice, tap the pencil, and drag in <b>TV Play/Pause</b>.</p>
+      </section>
+
+      <section class="card">
+        <h3>Buttons not working?</h3>
+        <p class="hint">On the TV go to Settings › System › Advanced system settings › Control by mobile apps › Network access, and set it to <b>Default</b> or <b>Permissive</b>. Volume and power buttons only work on Roku TVs and Roku soundbars, not on streaming sticks.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="banner" id="banner" role="status">
+    <span id="bannerText"></span>
+    <button class="pill accent" id="bannerBtn"></button>
+    <button class="banner-x" id="bannerClose" aria-label="Dismiss" data-icon="close"></button>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
