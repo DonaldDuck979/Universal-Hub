@@ -172,6 +172,7 @@ function setView(view) {
   $(".segmented").dataset.view = view;
   $("#bottom").classList.toggle("away", view !== "apps");
   try { localStorage.setItem("hub.view", view); } catch {}
+  document.dispatchEvent(new CustomEvent("hub:view", { detail: view }));
 }
 $$(".seg").forEach((b) => b.addEventListener("click", () => { buzz(); setView(b.dataset.view); }));
 
@@ -639,7 +640,10 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) poll
 
 /* ---------------- start ---------------- */
 paintIcons();
-try { setView(localStorage.getItem("hub.view") === "remote" ? "remote" : "apps"); } catch { setView("apps"); }
+try {
+  const saved = localStorage.getItem("hub.view");
+  setView(["remote", "anime"].includes(saved) ? saved : "apps");
+} catch { setView("apps"); }
 loadAll();
 
 if (NATIVE) window.HubNative.ready();   // tells the app this version of the UI started fine

@@ -76,6 +76,33 @@ public class Store {
 
     public void setVolumeKeys(boolean on) { prefs.edit().putBoolean("volume_keys", on).apply(); }
 
+    // ---- data files for UI features (key -> files/data/<key>.json)
+    private File dataFile(String key) {
+        return new File(new File(iconDir.getParentFile(), "data"), key.replaceAll("[^A-Za-z0-9_-]", "_") + ".json");
+    }
+
+    public String loadData(String key) {
+        File f = dataFile(key);
+        if (!f.isFile()) return null;
+        try {
+            return new String(Files.readAllBytes(f.toPath()), java.nio.charset.StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    public synchronized boolean saveData(String key, String value) {
+        File f = dataFile(key);
+        f.getParentFile().mkdirs();
+        File tmp = new File(f.getPath() + ".tmp");
+        try (FileOutputStream out = new FileOutputStream(tmp)) {
+            out.write(value.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            return false;
+        }
+        return tmp.renameTo(f);
+    }
+
     // ---- icon cache
     private File iconFile(String appId) {
         String safe = appId.replaceAll("[^A-Za-z0-9._-]", "_");

@@ -47,6 +47,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private Hub hub;
     private Updater updater;
+    private CrSession cr;
+    private static final int REQ_CR_LOGIN = 7;
     private volatile boolean uiReady;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService pool = Executors.newFixedThreadPool(4);
@@ -72,6 +74,10 @@ public class MainActivity extends Activity {
         }
         setContentView(root);
         applyInsets(root);
+        cr = new CrSession(this, root, (id, status, body) -> {
+            String js = "window.__crReply && __crReply(" + id + "," + status + "," + JSONObject.quote(body) + ")";
+            main.post(() -> web.evaluateJavascript(js, null));
+        });
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -168,7 +174,17 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_CR_LOGIN) {
+            cr.reload();
+            notifyUi("cr-login", CrSession.isLoggedIn() ? "ok" : "cancelled");
+        }
+    }
+
+    @Override
     protected void onDestroy() {
+        if (cr != null) cr.destroy();
         pool.shutdown();
         if (web != null) web.destroy();
         super.onDestroy();
@@ -320,6 +336,41 @@ public class MainActivity extends Activity {
                     notifyUi("update-error", "Couldn't download the update. Try again in a moment.");
                 }
             });
+        }
+
+        // ---- Crunchyroll (logic lives in the UI's anime.js)
+        @JavascriptInterface
+        public boolean crLoggedIn() {
+            return CrSession.isLoggedIn();
+        }
+
+        @JavascriptInterface
+        public void crLogin() {
+            main.post(() -> startActivityForResult(new Intent(MainActivity.this, CrLoginActivity.class), REQ_CR_LOGIN));
+        }
+
+        @JavascriptInterface
+        public void crLogout() {
+            main.post(() -> {
+                CrSession.logout();
+                cr.reload();
+            });
+        }
+
+        @JavascriptInterface
+        public void crFetch(int id, String url, String optionsJson) {
+            main.post(() -> cr.fetch(id, url, optionsJson == null ? "" : optionsJson));
+        }
+
+        // ---- small saved data files for UI features (e.g. the anime log)
+        @JavascriptInterface
+        public String loadData(String key) {
+            return hub.store.loadData(key);
+        }
+
+        @JavascriptInterface
+        public boolean saveData(String key, String value) {
+            return hub.store.saveData(key, value);
         }
 
         @JavascriptInterface

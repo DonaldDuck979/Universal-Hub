@@ -31,6 +31,7 @@
       <span class="seg-thumb" id="segThumb"></span>
       <button role="tab" class="seg active" data-view="apps">Apps</button>
       <button role="tab" class="seg" data-view="remote">Remote</button>
+      <button role="tab" class="seg" data-view="anime">Anime</button>
     </div>
   </header>
 
@@ -77,7 +78,48 @@
         </div>
       </div>
     </section>
+
+    <!-- ANIME -->
+    <section id="view-anime" class="view">
+      <div class="anime-top">
+        <div class="search">
+          <span data-icon="search"></span>
+          <input id="animeSearch" type="search" placeholder="Search your anime" autocomplete="off" spellcheck="false">
+        </div>
+        <button class="round-btn" id="animeSync" aria-label="Sync with Crunchyroll" data-icon="replay"></button>
+      </div>
+      <p class="anime-status" id="animeStatus"></p>
+      <div class="chips" id="animeTags"></div>
+      <div id="animeConnect" class="card connect hidden">
+        <h3>Connect Crunchyroll</h3>
+        <p class="hint">Sign in on Crunchyroll's own page and every episode you finish, on any device, gets logged here automatically. Use your email and password; Google sign-in doesn't work inside apps.</p>
+        <button class="pill accent wide" id="animeLogin">Sign in to Crunchyroll</button>
+      </div>
+      <p id="animeNative" class="empty hidden">The anime tracker works in the Android app.</p>
+      <div id="animeList" class="anime-list"></div>
+    </section>
   </main>
+
+  <!-- Anime detail -->
+  <div class="panel" id="animeDetail" role="dialog" aria-modal="true">
+    <div class="panel-head">
+      <h2 id="adTitle" class="ad-title"></h2>
+      <button class="round-btn" id="adClose" aria-label="Close" data-icon="close"></button>
+    </div>
+    <div class="panel-body" id="adBody"></div>
+  </div>
+
+  <!-- Tag picker -->
+  <div class="sheet" id="tagSheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title center">Genre tag</div>
+    <div class="chips wrap" id="tagChoices"></div>
+    <div class="manual">
+      <input id="tagInput" class="field" maxlength="24" placeholder="Or type your own (1–2 words)">
+      <button class="pill accent" id="tagSave">Save</button>
+    </div>
+    <button class="pill wide" id="tagAuto">Back to automatic</button>
+  </div>
 
   <!-- Bottom: quick controls + dock (Apps view) -->
   <footer class="bottom" id="bottom">
@@ -161,6 +203,12 @@
       </section>
 
       <section class="card native-only">
+        <h3>Crunchyroll</h3>
+        <p class="hint" id="crState">Not connected</p>
+        <button class="pill wide" id="crToggle">Sign in</button>
+      </section>
+
+      <section class="card native-only">
         <h3>Updates</h3>
         <p class="hint" id="versionInfo"></p>
         <button class="pill wide" id="checkUpdates">Check for updates</button>
@@ -189,5 +237,6 @@
   </div>
 
   <script src="/app.js"></script>
+  <script src="/anime.js"></script>
 </body>
 </html>

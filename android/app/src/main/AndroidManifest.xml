@@ -28,6 +28,12 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".CrLoginActivity"
+            android:exported="false"
+            android:label="Sign in to Crunchyroll"
+            android:theme="@style/HubTheme" />
+
         <!-- Invisible: home-screen shortcuts like "Netflix on TV" go through here -->
         <activity
             android:name=".LaunchOnTvActivity"

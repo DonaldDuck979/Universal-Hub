@@ -120,7 +120,7 @@ svg { display: block; }
 .segmented {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   padding: 4px;
   border-radius: 14px;
   background: var(--surface);
@@ -141,12 +141,13 @@ svg { display: block; }
   top: 4px;
   bottom: 4px;
   left: 4px;
-  width: calc(50% - 4px);
+  width: calc((100% - 8px) / 3);
   border-radius: 10px;
   background: var(--surface-3);
   transition: transform .28s cubic-bezier(.3, .7, .2, 1);
 }
 .segmented[data-view="remote"] .seg-thumb { transform: translateX(100%); }
+.segmented[data-view="anime"] .seg-thumb { transform: translateX(200%); }
 
 /* ---------------- views ---------------- */
 main { flex: 1; position: relative; }
@@ -607,6 +608,131 @@ main { flex: 1; position: relative; }
 .toast.show { transform: translate(-50%, 0); }
 .toast.error { border-color: rgba(248, 113, 113, .4); }
 
+/* ---------------- anime tracker ---------------- */
+.anime-top { display: flex; gap: 10px; padding: 14px 16px 0; }
+.search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+}
+.search svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 15.5px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+#animeSync.spinning svg { animation: spin 1s linear infinite; }
+.anime-status { margin: 8px 18px 0; font-size: 12.5px; color: var(--muted); min-height: 16px; }
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 16px 4px;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chips.wrap { flex-wrap: wrap; overflow: visible; padding: 6px 0 12px; }
+.chip {
+  flex: none;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #d9dcec;
+  white-space: nowrap;
+}
+.chip small { color: var(--muted); font-weight: 500; margin-left: 4px; }
+.chip.on { background: var(--accent); border-color: transparent; color: #fff; }
+.chip.on small { color: rgba(255, 255, 255, .75); }
+
+.connect { margin: 12px 16px; }
+.anime-list { display: flex; flex-direction: column; gap: 8px; padding: 8px 16px calc(var(--safe-bottom) + 40px); }
+.anime-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 9px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  text-align: left;
+}
+.anime-row:active { background: var(--surface-2); }
+.cover {
+  width: 52px;
+  height: 74px;
+  flex: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #fff;
+}
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.show-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.show-title {
+  font-weight: 650;
+  font-size: 15px;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.show-meta { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+.tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(124, 108, 255, .18);
+  color: #c9c1ff;
+  font-weight: 650;
+  font-size: 12px;
+}
+.show-when { font-size: 12px; color: var(--muted); align-self: flex-start; margin-top: 4px; white-space: nowrap; }
+
+.ad-title { font-size: 21px !important; line-height: 1.25; padding-right: 10px; }
+.ad-hero { display: flex; gap: 16px; align-items: flex-start; }
+.ad-hero .cover { width: 110px; height: 156px; border-radius: 16px; font-size: 34px; }
+.ad-facts { display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--muted); }
+.ad-facts b { color: var(--text); font-weight: 650; }
+.ad-facts .tag { font-size: 14px; padding: 5px 12px; align-self: flex-start; }
+.season h3 { margin: 0 0 8px; font-size: 15px; color: var(--text); text-transform: none; letter-spacing: 0; }
+.season small { color: var(--muted); font-weight: 500; }
+.eps { display: flex; flex-wrap: wrap; gap: 6px; }
+.ep {
+  min-width: 34px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  font-weight: 650;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.ep.seen { background: rgba(124, 108, 255, .3); color: #fff; }
+.ep.latest { background: var(--accent); color: #fff; }
+
 /* ---------------- update banner ---------------- */
 .banner {
   position: fixed;
@@ -636,3 +762,7 @@ main { flex: 1; position: relative; }
   .grid { grid-template-columns: repeat(6, 1fr); max-width: 720px; margin: 0 auto; }
   .bottom { max-width: 560px; margin: 0 auto; }
 }
+
+/* the tag picker opens on top of the anime detail panel */
+#tagSheet { z-index: 42; }
+#scrim.top { z-index: 41; }
