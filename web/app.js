@@ -534,6 +534,15 @@ if (NATIVE) {
   vk.addEventListener("change", () => window.HubNative.setVolumeKeys(vk.checked));
 }
 
+if (NATIVE && window.HubNative.getBudsPrompt) {
+  const bp = $("#budsPrompt");
+  bp.checked = window.HubNative.getBudsPrompt();
+  bp.addEventListener("change", () => window.HubNative.setBudsPrompt(bp.checked));
+  $("#budsTest").addEventListener("click", () => { buzz(); window.HubNative.testBudsPrompt(); });
+} else if (NATIVE) {
+  $("#budsPrompt").closest(".card").classList.add("hidden");   // older app version
+}
+
 /* Android back button: close whatever is open first */
 window.hubBack = () => {
   if ($("#settings").classList.contains("show")) { closeSettings(); return true; }
@@ -564,6 +573,12 @@ window.hubNotify = (type, data) => {
   });
   else if (type === "up-to-date") toast("You're up to date");
   else if (type === "update-error") toast(data, true);
+  else if (type === "buds") {
+    $("#budsPrompt").checked = data === "on";
+    if (data === "denied") toast("Allow Bluetooth and notifications for Universal Hub to use this.", true);
+    else if (data === "tv-off") toast("The TV is off, so there's nothing to listen to.");
+    else if (data === "on") toast("Earbuds prompt is on");
+  }
   renderVersions();
 };
 

@@ -71,6 +71,15 @@ public class Store {
         return id;
     }
 
+    // ---- earbuds prompt
+    public boolean budsPrompt() { return prefs.getBoolean("buds_prompt", false); }
+
+    public void setBudsPrompt(boolean on) { prefs.edit().putBoolean("buds_prompt", on).apply(); }
+
+    public long budsLastPrompt() { return prefs.getLong("buds_last", 0); }
+
+    public void setBudsLastPrompt(long t) { prefs.edit().putLong("buds_last", t).apply(); }
+
     // ---- phone options
     public boolean volumeKeys() { return prefs.getBoolean("volume_keys", true); }
 
